@@ -1,35 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+/* eslint-disable */
+
+import { useState } from 'react';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  let post = '강남 우동 맛집';
+  let [title, b] = useState(['남자 코드 추천', '강남 우동맛집', '파이썬 독학']);
+  let [like, setLike] = useState(0);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="App">
+      <div className="black-nav">
+        <h4>ReactBlog</h4>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+      <div className="list">
+        <h4>
+          {title[0]}
+          <span
+            onClick={() => {
+              setLike(like + 1);
+            }}>
+            👍
+          </span>
+          {like}
+        </h4>
+        <p>1월 17일 발행</p>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+      <div className="list">
+        <h4>{title[1]}</h4>
+        <p>1월 17일 발행</p>
+      </div>
+      <div className="list">
+        <h4>{title[2]}</h4>
+        <p>1월 17일 발행</p>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
